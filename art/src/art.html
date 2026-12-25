@@ -1,0 +1,119 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Record PDF art. Concept: a dot-matrix printer feeding green-bar tractor paper, with the README demo's invoice
+     INV-1042 printing line by line; the last line is still under the print head. The printer's badge names the
+     plugin's default driver, dompdf. Variants: #hero, #hero-dark (2560x1280), #social (1280x640), #dir (2560x1440).
+     See CONCEPT.md. -->
+<style>
+  @font-face { font-family:"Doto"; src:url(fonts/Doto.ttf); font-weight:100 900; }
+  @font-face { font-family:"Plex"; src:url(fonts/IBMPlexMono-Regular.ttf); font-weight:400; }
+  @font-face { font-family:"Plex"; src:url(fonts/IBMPlexMono-SemiBold.ttf); font-weight:600; }
+  :root { --g:#CBD3FF; --ink:#1E2230; }
+  body.dark { --g:#15182B; --ink:#CBD3FF; }
+  * { margin:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:var(--g); }
+  #stage { position:absolute; left:0; top:0; width:2560px; transform-origin:0 0; color:var(--ink); }
+  .abs { position:absolute; }
+  .name { font-family:"Doto"; font-weight:900; line-height:.9; letter-spacing:-.02em; font-variation-settings:"ROND" 100; }
+  .sub { font-family:"Plex"; font-weight:400; line-height:1.3; }
+  .facts { font-family:"Plex"; font-weight:600; line-height:1.45; }
+  .facts code { font-family:"Plex"; font-weight:400; font-size:.8em; }
+  .maker { position:absolute; font-family:"Plex"; font-weight:400; color:var(--ink); }
+  #rig { position:absolute; transform-origin:0 0; width:1100px; height:1400px; }
+  #paper { position:absolute; left:170px; width:760px; background:#FFFFFF; overflow:hidden; }
+  #paper .bars { position:absolute; left:64px; right:64px; top:0; bottom:0; }
+  #paper .txt { position:absolute; left:92px; right:92px; font-family:"Doto"; font-weight:800; color:#1E2230; white-space:pre; font-variation-settings:"ROND" 100; }
+  #paper .edge { position:absolute; top:0; bottom:0; width:64px; border-color:#C9D2C6; border-style:dashed; border-width:0; }
+  #mech { position:absolute; left:0; top:0; overflow:visible; }
+</style></head>
+<body data-wait="1">
+<div id="stage">
+  <div class="abs name" id="name">Record<br>PDF</div>
+  <div class="abs sub" id="sub">Preview, download, email and save<br>any Filament record as a PDF.</div>
+  <div class="abs facts" id="facts">Free · MIT · Filament 4 and 5<br>spatie/laravel-pdf, dompdf by default<br><code>composer require amjadiqbal/filament-record-pdf</code></div>
+  <div id="rig">
+    <div id="paper"><div class="bars" id="bars"></div><div class="edge" style="left:0;border-right-width:3px"></div><div class="edge" style="right:0;border-left-width:3px"></div><div class="txt" id="txt"></div></div>
+    <svg id="mech" width="1100" height="1400" viewBox="0 0 1100 1400"></svg>
+  </div>
+  <div class="maker" id="maker">amjadiqbal / filament</div>
+</div>
+<script>
+  // Per variant, in stage units (2560 wide). rig = [x, y, scale]; slot = y of the printer's paper slot inside the rig.
+  const V = {
+    hero:   { k:1,  h:1280, name:[150,230,270], sub:[158,760,46], facts:null, rig:[1330,-120,1.0], slot:1010, maker:[150,1196,24] },
+    social: { k:.5, h:1280, name:[130,250,300], sub:[138,860,54], facts:null, rig:[1350,-120,1.0], slot:1010, maker:[130,1200,30] },
+    dir:    { k:1,  h:1440, name:[150,230,270], sub:[158,760,46], facts:[158,980,42], rig:[1330,40,1.0], slot:1010, maker:[150,1356,24] },
+  };
+  V['hero-dark'] = { ...V.hero, dark:true };
+  const v = V[location.hash.slice(1) || 'hero'];
+  const dark = !!v.dark;
+  if (dark) document.body.classList.add('dark');
+  const $ = id => document.getElementById(id);
+  $('stage').style.transform = `scale(${v.k})`; $('stage').style.height = v.h + 'px';
+  const put = (id, a, prop) => { const e = $(id); if (!a) { e.style.display = 'none'; return; } e.style.left = a[0]+'px'; e.style.top = a[1]+'px'; if (a[2] && prop) e.style[prop] = a[2] + 'px'; };
+  put('name', v.name, 'fontSize'); put('sub', v.sub, 'fontSize'); put('facts', v.facts, 'fontSize');
+  const mk = $('maker'); mk.style.left = v.maker[0]+'px'; mk.style.top = v.maker[1]+'px'; mk.style.fontSize = v.maker[2]+'px';
+  const rig = $('rig'); rig.style.left = v.rig[0]+'px'; rig.style.top = v.rig[1]+'px'; rig.style.transform = `scale(${v.rig[2]})`;
+
+  // invoice INV-1042 from the README screenshot, as a 34-column printout
+  const LH = 46, FS = 29;
+  const lines = [
+    'LARAVEL                  INVOICE',
+    '1 MAIN STREET           INV-1042',
+    'SPRINGFIELD     DATE 2026-09-23',
+    '                 DUE 2026-10-07',
+    '',
+    'BILL TO  NORTHWIND TRADERS',
+    '         billing@northwind.test',
+    '--------------------------------',
+    'DESCRIPTION   QTY  UNIT  AMOUNT',
+    'DESIGN SPRINT   2 450.00 900.00',
+    'HOSTING (MO.)   1  39.00  39.00',
+    'SUPPORT HOURS   3  60.00 180.00',
+    '--------------------------------',
+    'SUBTOTAL        USD   1,119.00',
+    'TAX (10%)       USD     111.90',
+    'TOTAL           USD   1,230.90',
+    '',
+    'PAID IN FULL. TH',
+  ];
+  const n = lines.length, paperH = v.slot + 40;            // paper runs from above the canvas into the slot
+  const P = $('paper'); P.style.top = '0px'; P.style.height = paperH + 'px';
+  const txt = $('txt'); txt.style.fontSize = FS + 'px'; txt.style.lineHeight = LH + 'px';
+  txt.textContent = lines.join('\n');
+  const lastY = v.slot - 26 - LH;                          // the last line sits just above the slot
+  txt.style.top = (lastY - (n - 1) * LH) + 'px';
+  // green bars: two lines green, two lines white, locked to the text rows
+  let bars = ''; const top0 = lastY - (n - 1) * LH;
+  for (let r = -12; r < n + 4; r += 4) bars += `<div style="position:absolute;left:0;right:0;top:${top0 + r*LH}px;height:${2*LH}px;background:#DDEFD9"></div>`;
+  // the page perforation, just above the invoice's first line
+  bars += `<div style="position:absolute;left:-64px;right:-64px;top:${top0 - 0.55*LH}px;border-top:4px dashed #B9C4B5"></div>`;
+  $('bars').innerHTML = bars;
+  // tractor holes down both strips
+  let holes = '';
+  for (let y = (top0 % 50) - 50; y < paperH; y += 50) for (const x of [32, 728]) holes += `<div style="position:absolute;left:${x-13}px;top:${y}px;width:26px;height:26px;border-radius:50%;background:var(--g)"></div>`;
+  P.insertAdjacentHTML('beforeend', holes);
+
+  document.fonts.ready.then(() => {
+  // the printer, drawn flat
+  const S = v.slot, body = dark ? '#3A3F52' : '#E4E6EB', line = '#1E2230', panel = dark ? '#2A2E3E' : '#C9CDD6', hi = dark ? '#565C73' : '#F4F5F7';
+  let m = '';
+  m += `<path d="M 70 ${S+40} L 130 ${S-30} L 970 ${S-30} L 1030 ${S+40} Z" fill="${hi}" stroke="${line}" stroke-width="7" stroke-linejoin="round"/>`;
+  m += `<rect x="40" y="${S+40}" width="1020" height="300" rx="26" fill="${body}" stroke="${line}" stroke-width="7"/>`;
+  m += `<rect x="150" y="${S-8}" width="800" height="24" rx="10" fill="${line}"/>`;
+  // print head carriage, parked at the end of the half-printed last line
+  const meas = document.createElement('span'); meas.style.cssText = `font-family:Doto;font-weight:800;font-size:${FS}px;font-variation-settings:'ROND' 100;white-space:pre;position:absolute;visibility:hidden`; meas.textContent = 'PAID IN FULL. TH'; document.body.appendChild(meas);
+  const headX = 170 + 92 + meas.getBoundingClientRect().width / v.k + 6;
+  m += `<rect x="${headX}" y="${S-70}" width="58" height="78" rx="8" fill="${line}"/><rect x="${headX+12}" y="${S-58}" width="34" height="10" rx="3" fill="${hi}"/>`;
+  m += `<rect x="120" y="${S+110}" width="560" height="150" rx="14" fill="${panel}"/>`;
+  for (let i = 0; i < 6; i++) m += `<rect x="${150 + i*84}" y="${S+150}" width="60" height="70" rx="10" fill="${body}" stroke="${line}" stroke-width="5"/>`;
+  m += `<circle cx="760" cy="${S+150}" r="14" fill="#1FBF6A" stroke="${line}" stroke-width="4"/><circle cx="810" cy="${S+150}" r="14" fill="${body}" stroke="${line}" stroke-width="4"/>`;
+  m += `<text x="752" y="${S+200}" font-family="Plex" font-weight="600" font-size="24" fill="${line}">ONLINE</text>`;
+  m += `<rect x="740" y="${S+222}" width="250" height="54" rx="8" fill="${line}"/><text x="865" y="${S+259}" text-anchor="middle" font-family="Doto" font-weight="900" font-size="38" fill="#FFFFFF" style="font-variation-settings:'ROND' 100">dompdf</text>`;
+  m += `<circle cx="1062" cy="${S+130}" r="44" fill="${hi}" stroke="${line}" stroke-width="7"/><circle cx="1062" cy="${S+130}" r="14" fill="${line}"/>`;
+  m += `<rect x="90" y="${S+340}" width="90" height="26" rx="6" fill="${line}"/><rect x="920" y="${S+340}" width="90" height="26" rx="6" fill="${line}"/>`;
+  $('mech').innerHTML = m;
+  document.body.dataset.ready = '1';
+  });
+</script>
+</body></html>

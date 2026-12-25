@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/amjadiqbal/filament-record-pdf/main/art/banner-dark.png">
-    <img alt="Record PDF: preview, download, email and save any Filament record as a PDF" src="https://raw.githubusercontent.com/amjadiqbal/filament-record-pdf/main/art/banner-light.png" width="100%">
+    <img alt="Record PDF for Filament: a dot-matrix printer feeding green-bar paper, printing the demo invoice INV-1042, total USD 1,230.90, with dompdf on its badge" src="https://raw.githubusercontent.com/amjadiqbal/filament-record-pdf/main/art/banner-light.png" width="100%">
   </picture>
 </p>
 

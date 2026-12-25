@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Record PDF icon: a dot-matrix printer feeding green-bar tractor paper. -->
+  <defs><clipPath id="t"><rect width="512" height="512" rx="112"/></clipPath></defs>
+  <g clip-path="url(#t)">
+    <rect width="512" height="512" fill="#CBD3FF"/>
+    <rect x="136" y="-10" width="240" height="330" fill="#FFFFFF"/>
+    <rect x="172" y="90" width="168" height="40" fill="#DDEFD9"/>
+    <rect x="172" y="210" width="168" height="40" fill="#DDEFD9"/>
+    <circle cx="156" cy="62" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="62" r="9" fill="#CBD3FF"/>
+    <circle cx="156" cy="102" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="102" r="9" fill="#CBD3FF"/>
+    <circle cx="156" cy="142" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="142" r="9" fill="#CBD3FF"/>
+    <circle cx="156" cy="182" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="182" r="9" fill="#CBD3FF"/>
+    <circle cx="156" cy="222" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="222" r="9" fill="#CBD3FF"/>
+    <circle cx="156" cy="262" r="9" fill="#CBD3FF"/>
+    <circle cx="356" cy="262" r="9" fill="#CBD3FF"/>
+    <circle cx="188" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="200" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="212" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="224" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="236" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="248" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="260" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="272" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="284" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="296" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="308" cy="110" r="4.2" fill="#1E2230"/>
+    <circle cx="188" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="200" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="212" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="224" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="236" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="248" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="260" cy="150" r="4.2" fill="#1E2230"/>
+    <circle cx="188" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="200" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="212" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="224" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="236" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="248" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="260" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="272" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="284" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="296" cy="230" r="4.2" fill="#1E2230"/>
+    <circle cx="188" cy="270" r="4.2" fill="#1E2230"/>
+    <circle cx="200" cy="270" r="4.2" fill="#1E2230"/>
+    <circle cx="212" cy="270" r="4.2" fill="#1E2230"/>
+    <circle cx="224" cy="270" r="4.2" fill="#1E2230"/>
+    <circle cx="236" cy="270" r="4.2" fill="#1E2230"/>
+    <circle cx="248" cy="270" r="4.2" fill="#1E2230"/>
+    <path d="M 80 330 L 104 296 L 408 296 L 432 330 Z" fill="#F4F5F7" stroke="#1E2230" stroke-width="12" stroke-linejoin="round"/>
+    <rect x="66" y="330" width="380" height="126" rx="22" fill="#E4E6EB" stroke="#1E2230" stroke-width="12"/>
+    <rect x="126" y="304" width="260" height="14" rx="6" fill="#1E2230"/>
+    <rect x="104" y="366" width="190" height="56" rx="10" fill="#C9CDD6"/>
+    <circle cx="360" cy="380" r="14" fill="#1FBF6A" stroke="#1E2230" stroke-width="6"/>
+    <rect x="330" y="408" width="84" height="22" rx="5" fill="#1E2230"/>
+  </g>
+</svg>
